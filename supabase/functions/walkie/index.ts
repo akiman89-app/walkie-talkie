@@ -630,11 +630,11 @@ start(null);
 </html>
 `;
 
-Deno.serve(() =>
-  new Response(HTML, {
-    headers: {
-      "content-type": "text/html; charset=utf-8",
-      "cache-control": "no-cache",
-    },
-  }),
-);
+Deno.serve((req: Request) => {
+  const h = new Headers();
+  h.set("Content-Type", "text/html; charset=utf-8");
+  h.set("Content-Disposition", "inline");
+  h.set("Cache-Control", "no-store");
+  if (req.method === "HEAD") return new Response(null, { headers: h });
+  return new Response(HTML, { status: 200, headers: h });
+});
